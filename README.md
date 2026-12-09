@@ -4,7 +4,7 @@ Las mesas de un restaurante vistas desde arriba. Mueves la hora y ves quién est
 
 ![La sala a las 21:15, con la mesa 2 propuesta para dos personas](capturas/sala.png)
 
-- **Rojo**: ocupada. **Amarillo**: llega alguien en menos de 45 minutos. **Blanco**: libre.
+- **Mantel blanco y gente**: ocupada. **Amarillo**: llega alguien en menos de 45 minutos. **Madera**: libre. Hay tantas personas dibujadas como en la reserva.
 - Para una reserva nueva propone la mesa más pequeña en la que quepan, para no gastar una de ocho con una pareja. Si prefieres otra, la tocas.
 - Si tocas una mesa ocupada puedes cambiar a la gente de sitio o anular la reserva.
 - Las barras de abajo son el día entero: cada una es un cuarto de hora.

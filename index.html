@@ -19,22 +19,42 @@
     <svg viewBox="0 0 1200 820" role="group" aria-label="Mesas del restaurante">
       <defs>
         <pattern id="hidraulico" width="80" height="80" patternUnits="userSpaceOnUse">
-          <path fill="#bfd0d3" d="M0 0h80v80H0z"/>
-          <path fill="#a3babf" d="M40 8 72 40 40 72 8 40z"/>
-          <path fill="#dbe5e5" d="M40 24 56 40 40 56 24 40z"/>
-          <path fill="#7d9aa1" d="M0 0h16L0 16zM80 0v16L64 0zM0 80V64l16 16zM80 80H64l16-16z"/>
+          <path fill="#cdd8d8" d="M0 0h80v80H0z"/>
+          <path fill="#bccbcd" d="M40 8 72 40 40 72 8 40z"/>
+          <path fill="#d9e2e1" d="M40 24 56 40 40 56 24 40z"/>
+          <path fill="#a5babd" d="M0 0h16L0 16zM80 0v16L64 0zM0 80V64l16 16zM80 80H64l16-16z"/>
         </pattern>
         <pattern id="barro" width="60" height="60" patternUnits="userSpaceOnUse">
           <path fill="#c9764a" d="M0 0h60v60H0z"/>
           <path fill="#d18357" d="M0 0h29v29H0zM30 30h29v29H30z"/>
           <path stroke="#b4623a" stroke-width="2" d="M0 29.5h60M0 59.5h60M29.5 0v60M59.5 0v60"/>
         </pattern>
+        <g id="rama">
+          <path stroke="#5d5a3a" stroke-width="2.5" d="M0 0V-40"/>
+          <ellipse cx="-7" cy="-16" rx="4" ry="10" transform="rotate(-38 -7 -16)"/>
+          <ellipse cx="8" cy="-22" rx="4" ry="10" transform="rotate(38 8 -22)"/>
+          <ellipse cx="-8" cy="-33" rx="4" ry="10" transform="rotate(-38 -8 -33)"/>
+          <ellipse cx="8" cy="-39" rx="4" ry="10" transform="rotate(38 8 -39)"/>
+          <ellipse cy="-47" rx="4" ry="10"/>
+        </g>
+        <g id="olivo">
+          <circle r="31" fill="#8b4528"/><circle r="25" fill="#3f2a1c"/>
+          <g fill="#6f7f4f"><use href="#rama"/><use href="#rama" transform="rotate(72)"/><use href="#rama" transform="rotate(144)"/><use href="#rama" transform="rotate(216)"/><use href="#rama" transform="rotate(288)"/></g>
+          <g fill="#94a26f"><use href="#rama" transform="rotate(36) scale(.8)"/><use href="#rama" transform="rotate(108) scale(.8)"/><use href="#rama" transform="rotate(180) scale(.8)"/><use href="#rama" transform="rotate(252) scale(.8)"/><use href="#rama" transform="rotate(324) scale(.8)"/></g>
+        </g>
       </defs>
       <path fill="url(#barro)" d="M-900-900H540v2600H-900z"/>
       <path fill="url(#hidraulico)" d="M540-900h1500v2600H540z"/>
+      <g class="barra">
+        <path fill="#8e9a99" d="M1168-900h900v1240h-900z"/>
+        <path fill="#6b3a22" d="M1124-900h46v1240h-46z"/>
+        <circle cx="1102" cy="120" r="15"/><circle cx="1102" cy="185" r="15"/><circle cx="1102" cy="250" r="15"/><circle cx="1102" cy="315" r="15"/>
+      </g>
+      <use href="#olivo" x="276" y="104"/><use href="#olivo" x="70" y="506"/><use href="#olivo" x="276" y="738"/>
       <path class="muro" d="M540-900V330M540 450v1250"/>
       <text class="zona" x="28" y="46">Terraza</text>
       <text class="zona" x="572" y="46">Sala</text>
+      <text class="zona" transform="translate(1154 240) rotate(-90)">Barra</text>
       <g id="mesas"></g>
     </svg>
     </div>
