@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plano de sala</title>
+  <meta name="description" content="Las mesas de un restaurante vistas desde arriba. Mueve la hora y mira quién está sentado.">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main>
+    <h1 class="oculto">Plano de sala</h1>
+
+    <div class="plano">
+    <svg viewBox="0 0 1200 820" role="group" aria-label="Mesas del restaurante">
+      <defs>
+        <pattern id="hidraulico" width="80" height="80" patternUnits="userSpaceOnUse">
+          <path fill="#bfd0d3" d="M0 0h80v80H0z"/>
+          <path fill="#a3babf" d="M40 8 72 40 40 72 8 40z"/>
+          <path fill="#dbe5e5" d="M40 24 56 40 40 56 24 40z"/>
+          <path fill="#7d9aa1" d="M0 0h16L0 16zM80 0v16L64 0zM0 80V64l16 16zM80 80H64l16-16z"/>
+        </pattern>
+        <pattern id="barro" width="60" height="60" patternUnits="userSpaceOnUse">
+          <path fill="#c9764a" d="M0 0h60v60H0z"/>
+          <path fill="#d18357" d="M0 0h29v29H0zM30 30h29v29H30z"/>
+          <path stroke="#b4623a" stroke-width="2" d="M0 29.5h60M0 59.5h60M29.5 0v60M59.5 0v60"/>
+        </pattern>
+      </defs>
+      <path fill="url(#barro)" d="M-900-900H540v2600H-900z"/>
+      <path fill="url(#hidraulico)" d="M540-900h1500v2600H540z"/>
+      <path class="muro" d="M540-900V330M540 450v1250"/>
+      <text class="zona" x="28" y="46">Terraza</text>
+      <text class="zona" x="572" y="46">Sala</text>
+      <g id="mesas"></g>
+    </svg>
+    </div>
+
+    <form id="form">
+      <p class="reloj"><output id="reloj" for="hora"></output></p>
+      <p id="resumen"></p>
+      <div id="nueva">
+        <label>Personas <input id="personas" type="number" min="1" max="8" value="2" required></label>
+        <label>A nombre de <input id="nombre" maxlength="24" required autocomplete="off"></label>
+        <button id="reservar"></button>
+      </div>
+      <div id="sentados" hidden>
+        <h2 id="quien"></h2>
+        <p id="cuando"></p>
+        <button type="button" id="mover">Cambiar de mesa</button>
+        <button type="button" id="anular">Anular la reserva</button>
+        <button type="button" id="cerrar" class="texto">Volver</button>
+      </div>
+      <p id="mensaje" role="status"></p>
+      <button type="button" id="ejemplo" class="texto">Volver al día de ejemplo</button>
+    </form>
+
+    <div class="dia">
+      <div id="barras" aria-hidden="true"></div>
+      <input id="hora" type="range" step="15" aria-label="Hora">
+    </div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
