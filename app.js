@@ -30,6 +30,8 @@ const peticion = () => {
   return { personas, inicio: ahora(), fin: Math.min(ahora() + duracion(personas), CIERRA) };
 };
 
+const gente = (n) => `${n} ${n === 1 ? 'persona' : 'personas'}`;
+
 function svg(tag, atributos, texto = '') {
   const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const [k, v] of Object.entries(atributos)) e.setAttribute(k, v);
@@ -131,7 +133,7 @@ function pintar() {
   const personas = personasA(reservas, minuto);
   $('reloj').textContent = verHora(minuto);
   $('hora').setAttribute('aria-valuetext', verHora(minuto));
-  $('resumen').textContent = personas ? `${personas} personas sentadas de ${plazas}` : 'No hay nadie sentado';
+  $('resumen').textContent = personas ? `${gente(personas)} ${personas === 1 ? 'sentada' : 'sentadas'} de ${plazas}` : 'No hay nadie sentado';
 
   $('nueva').hidden = Boolean(abierta);
   $('sentados').hidden = !abierta;
@@ -139,7 +141,7 @@ function pintar() {
   $('reservar').textContent = propuesta ? `Reservar la mesa ${propuesta.id}` : 'No queda mesa a esta hora';
   if (abierta) {
     $('quien').textContent = abierta.nombre;
-    $('cuando').textContent = `Mesa ${abierta.mesa}, ${abierta.personas} personas, de ${verHora(abierta.inicio)} a ${verHora(abierta.fin)}`;
+    $('cuando').textContent = `Mesa ${abierta.mesa}, ${gente(abierta.personas)}, de ${verHora(abierta.inicio)} a ${verHora(abierta.fin)}`;
     $('mover').textContent = moviendo ? 'Toca la mesa nueva' : 'Cambiar de mesa';
   }
 
@@ -188,6 +190,13 @@ $('ejemplo').addEventListener('click', () => {
   reservas = structuredClone(EJEMPLO);
   cerrar();
   $('mensaje').textContent = '';
+  pintar();
+});
+
+// Si hay otra pestaña abierta, sin esto la última en guardar borraría las reservas de la otra
+addEventListener('storage', () => {
+  reservas = leer();
+  cerrar();
   pintar();
 });
 
